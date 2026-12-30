@@ -127,7 +127,6 @@
   width: 100%;
   min-height: 0;
   flex: 1;
-  overflow: hidden;
 }
 
 /* Left: character always visible */
@@ -135,7 +134,8 @@
   flex: 0 0 auto;
   width: 140px;
   position: sticky;
-  top: 0;
+  top: calc(var(--header-height) + var(--space-sm));
+  align-self: flex-start;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -372,7 +372,13 @@
 .demon-card__difficulty .badge { margin-top: 4px; }
 
 /* ── Battle Screen ───────────────────────────────────────────────── */
-.battle-screen {
+.screen.battle-screen {
+  /* Covers whatever screen is underneath */
+  position: fixed;
+  inset: 0;
+  max-width: none;
+  z-index: calc(var(--z-modal-backdrop) - 1);
+  background: radial-gradient(circle at center, #3A1A5E, #12122E);
   align-items: center;
   justify-content: center;
   gap: var(--space-lg);
@@ -522,3 +528,5 @@
   font-size: 2rem;
   animation: lootDrop 0.8s var(--ease-bounce);
 }
+
+#victory-char svg { margin: 0 auto; }

@@ -164,6 +164,7 @@ function submitNewPlayer() {
 function logout() {
   AppState.currentPlayer = null;
   saveToLocal();
+  resetChat(); // don't show this player's homework to the next one
 
   // Hide header and nav
   document.getElementById('app-header').classList.add('hidden');
@@ -196,8 +197,8 @@ function renderAdminPanel() {
     container.appendChild(row);
   });
 
-  // Event delegation for admin buttons
-  container.addEventListener('click', (e) => {
+  // Event delegation for admin buttons (onclick, so re-rendering doesn't stack handlers)
+  container.onclick = (e) => {
     const resetBtn = e.target.closest('[data-admin-reset]');
     const deleteBtn = e.target.closest('[data-admin-delete]');
 
@@ -214,7 +215,7 @@ function renderAdminPanel() {
         renderAdminPanel();
       }
     }
-  });
+  };
 }
 
 // ── Birthday overlay ─────────────────────────────────────────────────

@@ -290,6 +290,7 @@
 }
 .chat-input-bar input {
   flex: 1;
+  min-width: 0; /* let it shrink so Send stays on small screens */
   padding: 10px 14px;
   font-size: var(--text-base);
   color: var(--text-primary);

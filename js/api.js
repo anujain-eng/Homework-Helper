@@ -538,6 +538,18 @@ function cleanResponseText(text) {
     .trim();
 }
 
+// ── Forget the current homework page ─────────────────────────────────
+function resetHomeworkPage() {
+  _currentPageData = null;
+  _currentProblemIndex = 0;
+  _escalationCount = 0;
+  _confusionCount = 0;
+  _sonnetClarification = null;
+  _lastHomeworkImage = null;
+  sessionStorage.removeItem('eq_page_data');
+  localStorage.removeItem('eq_last_image');
+}
+
 // ── Getters for module state ─────────────────────────────────────────
 function getCurrentPageData() { return _currentPageData; }
 function getEscalationCount() { return _escalationCount; }
@@ -559,12 +571,29 @@ function getFallbackResponse(userMessage) {
   return hints[Math.floor(Math.random() * hints.length)];
 }
 
-// ── Convert file to base64 ───────────────────────────────────────────
+// ── Convert any photo to a JPEG the AI accepts ───────────────────────
+// Handles PNG screenshots, and shrinks big phone photos so they upload fast.
+const MAX_PHOTO_SIDE = 2000;
 function fileToBase64(file) {
   return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(reader.result.split(',')[1]);
-    reader.onerror = reject;
-    reader.readAsDataURL(file);
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const scale = Math.min(1, MAX_PHOTO_SIDE / Math.max(img.naturalWidth, img.naturalHeight));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+      canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff'; // see-through PNGs would turn black otherwise
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      resolve(canvas.toDataURL('image/jpeg', 0.85).split(',')[1]);
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error('Could not open that image'));
+    };
+    img.src = url;
   });
 }

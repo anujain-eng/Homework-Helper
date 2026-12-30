@@ -60,10 +60,21 @@ function updateEmeraldDisplay() {
 }
 
 // ── Show reward modal ────────────────────────────────────────────────
+// One at a time: rewards wait for the open popup (or the victory popup) to close
+const _rewardQueue = [];
 function showRewardModal(amount, reason) {
+  _rewardQueue.push({ amount, reason });
+  showNextReward();
+}
+
+function showNextReward() {
+  const modal = document.getElementById('modal-reward');
+  const victoryOpen = document.getElementById('modal-victory').classList.contains('active');
+  if (victoryOpen || modal.classList.contains('active') || _rewardQueue.length === 0) return;
+  const { amount, reason } = _rewardQueue.shift();
   document.getElementById('reward-amount').textContent = `+${amount} 💎`;
   document.getElementById('reward-reason').textContent = reason;
-  document.getElementById('modal-reward').classList.add('active');
+  modal.classList.add('active');
 }
 
 // ── Streak management ────────────────────────────────────────────────
@@ -101,5 +112,6 @@ function calculateReward(hintCount) {
 function initEmeralds() {
   document.getElementById('btn-reward-close').addEventListener('click', () => {
     document.getElementById('modal-reward').classList.remove('active');
+    showNextReward();
   });
 }

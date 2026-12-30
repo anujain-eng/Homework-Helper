@@ -38,6 +38,17 @@ initChatWelcome = function() {
   addChatMessage(greeting, 'tutor');
 };
 
+// ── Clear the chat when switching players ────────────────────────────
+function resetChat() {
+  document.getElementById('chat-area').innerHTML = '';
+  document.getElementById('btn-answer-key').style.display = 'none';
+  _hintCount = 0;
+  _problemActive = false;
+  _problemSolved = false;
+  _pendingImage = null;
+  resetHomeworkPage();
+}
+
 // ── Add a message to the chat ────────────────────────────────────────
 function addChatMessage(text, sender, imageUrl = null) {
   const chatArea = document.getElementById('chat-area');

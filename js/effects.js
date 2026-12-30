@@ -153,8 +153,7 @@ function flashScreen(color = 'white', duration = 200) {
 }
 
 // ── Ripple on button click ───────────────────────────────────────────
-function addRipple(e) {
-  const btn = e.currentTarget;
+function addRipple(e, btn) {
   const rect = btn.getBoundingClientRect();
   const ripple = document.createElement('span');
   ripple.className = 'ripple';
@@ -170,7 +169,7 @@ function addRipple(e) {
 function initRipples() {
   document.addEventListener('click', (e) => {
     const btn = e.target.closest('.btn');
-    if (btn) addRipple(e);
+    if (btn) addRipple(e, btn);
   });
 }
 

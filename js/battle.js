@@ -120,7 +120,7 @@ function triggerDefeatSequence(result, onComplete) {
     showVictoryModal(result);
 
     // Award emeralds
-    addEmeralds(result.emeralds, `Defeated ${result.demon.name}! ⚔️`);
+    addEmeralds(result.emeralds); // the victory popup already shows this reward
     increaseAllPetHappiness(10);
 
     if (onComplete) onComplete();
@@ -168,6 +168,7 @@ function closeBattleScreen() {
 function initBattle() {
   document.getElementById('btn-victory-close').addEventListener('click', () => {
     document.getElementById('modal-victory').classList.remove('active');
+    showNextReward();
     // Re-render quest screen
     if (getCurrentScreen() === 'quest' || getCurrentScreen() === 'home') {
       renderQuestScreen();
