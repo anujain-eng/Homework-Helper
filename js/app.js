@@ -124,13 +124,12 @@ function saveSettings() {
 // ── Sync now button ──────────────────────────────────────────────────
 async function syncNow() {
   showToast('Syncing...');
-  const loaded = await loadFromGitHub();
-  if (loaded) {
-    showToast('Synced from GitHub! ✅');
+  const result = await saveToGitHub(); // merges the cloud copy, then saves
+  if (result.ok) {
     updateEmeraldDisplay();
+    showToast('Synced with GitHub! ✅');
   } else {
-    await saveToGitHub();
-    showToast('Saved to GitHub! ✅');
+    showToast(`Sync didn't work: ${result.error} ⚠️`, 5000);
   }
 }
 
